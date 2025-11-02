@@ -3,40 +3,53 @@ Project Overview
 This Flask Blog project demonstrates a real-world blog system with authentication, CRUD operations, comments, search, and role-based access.
 It covers multiple Flask concepts like Blueprints, Models, Jinja2 templates, Flask-Login, WTForms, SQLAlchemy and DB migrations.
 
-How to Setup & Run
+This project is a modular Flask Blog Application that supports:
+User authentication
+Blog post creation, editing, deletion
+Search functionality
+Commenting on posts
+User profile pages
+Pagination
+Database migrations using Flask-Migrate
 
+
+How to Setup & Run
 1) Create virtual environment:
    python -m venv venv
-
 2) Activate environment:
    Windows: venv\Scripts\activate
    Linux/Mac: source venv/bin/activate
-
 3) Install dependencies:
    pip install -r requirements.txt
-
 4) Initialize DB:
    flask db init
    flask db migrate -m "initial tables"
    flask db upgrade
-
 5) Run app:
    flask run
 
 
 APIs List
-API Endpoint	Method	Description
-/	GET	Home page showing paginated posts
-/create	GET/POST	Create blog post
-/edit/<id>	GET/POST	Edit a post
-/delete/<id>	GET	Delete post
-/search	GET	Search posts by title/content
-/comment/<id>	POST	Add comment to post
-/post/<id>	GET	Single post detail with comments
-/register	GET/POST	User registration
-/login	GET/POST	User login
-/logout	GET	Logout user
-/profile/<username>	GET	User profile page with posts
+AUTH
+| Method   | Endpoint              | Description            |
+| -------- | --------------------- | ---------------------- |
+| GET/POST | `/register`           | Create user            |
+| GET/POST | `/login`              | Login existing user    |
+| GET      | `/logout`             | Logout current session |
+| GET      | `/profile/<username>` | View user's posts      |
+
+BLOG
+| Method   | Endpoint             | Description                   |
+| -------- | -------------------- | ----------------------------- |
+| GET      | `/`                  | Homepage (paginated posts)    |
+| GET/POST | `/create`            | Create new post               |
+| GET/POST | `/edit/<post_id>`    | Edit post (requires author)   |
+| GET      | `/delete/<post_id>`  | Delete post (requires author) |
+| GET      | `/search?q=`         | Search posts                  |
+| POST     | `/comment/<post_id>` | Add comment                   |
+| GET      | `/post/<post_id>`    | Single post detail            |
+
+
 Database Models
 
 User:
@@ -60,12 +73,13 @@ Comment:
 - user_id
 - post_id
 
-Main Features
+| Feature                       | Description                                  |
+| ----------------------------- | -------------------------------------------- |
+| User Register/Login/Logout    | Secure authentication using hashed passwords |
+| Create/Edit/Delete Blog Posts | Only author can modify their own posts       |
+| Comments                      | Authenticated users can comment on posts     |
+| Search Bar                    | Search posts by title or content             |
+| User Profile Page             | View posts by a specific user                |
+| Pagination                    | Homepage shows paginated posts               |
+| Database Migrations           | Controlled schema upgrades                   |
 
-✅ User Registration & Login
-✅ Create / Edit / Delete Posts
-✅ Comment on Posts
-✅ Search Posts
-✅ Profile Page
-✅ Pagination
-✅ Authentication Protected Routes
