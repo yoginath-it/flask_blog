@@ -23,9 +23,8 @@ How to Setup & Run
 5) Run app:
    flask run
 
-App will run on: http://127.0.0.1:5000
 
-APIs List (Total 11)
+APIs List
 API Endpoint	Method	Description
 /	GET	Home page showing paginated posts
 /create	GET/POST	Create blog post
