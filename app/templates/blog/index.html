@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">All Posts</h2>
+
+{% if current_user.is_authenticated %}
+  <a class="btn btn-primary mb-3" href="{{ url_for('blog.create') }}">+ New Post</a>
+{% else %}
+  <p><a href="{{ url_for('auth.login') }}">Login</a> to create a post</p>
+{% endif %}
+<form method="GET" action="{{ url_for('blog.search') }}" class="mb-3">
+  <div class="input-group">
+    <input type="text" name="q" class="form-control" placeholder="Search posts..." value="{{ query or '' }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </div>
+</form>
+
+{% for post in posts.items %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h4>
+  <a href="{{ url_for('blog.post_detail', post_id=post.id) }}">{{ post.title }}</a>
+</h4>
+      <p>{{ post.content }}</p>
+      <small class="text-muted">by {{ post.author.username }} on {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+      {% if current_user == post.author %}
+        <div class="mt-2">
+          <a href="{{ url_for('blog.edit', post_id=post.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+          <a href="{{ url_for('blog.delete', post_id=post.id) }}" class="btn btn-sm btn-outline-danger"
+             onclick="return confirm('Are you sure?')">Delete</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}
+
+<!-- Pagination Controls -->
+<nav>
+  <ul class="pagination justify-content-center">
+    {% if posts.has_prev %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('blog.index', page=posts.prev_num) }}">Previous</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+
+    {% for page_num in posts.iter_pages() %}
+      {% if page_num %}
+        {% if page_num == posts.page %}
+          <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="{{ url_for('blog.index', page=page_num) }}">{{ page_num }}</a></li>
+        {% endif %}
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+
+    {% if posts.has_next %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('blog.index', page=posts.next_num) }}">Next</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}
